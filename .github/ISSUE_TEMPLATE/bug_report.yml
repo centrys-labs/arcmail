@@ -1,11 +1,11 @@
 name: Bug Report
-description: Report a bug to help us improve
+description: Laporkan bug di mumail
 labels: ['bug']
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time to fill out this bug report! Please provide as much detail as possible to help us resolve the issue quickly.
+        Terima kasih telah melaporkan bug di **mumail**. Sertakan detail secukupnya agar masalah cepat direproduksi dan diperbaiki.
 
   - type: textarea
     id: bug-description

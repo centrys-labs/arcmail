@@ -1,28 +1,39 @@
-name: autofix.ci
+name: CI
 
 on:
   pull_request:
+    branches:
+      - main
+      - staging
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  autofix:
-    timeout-minutes: 10
+  ci:
+    name: Lint & Build
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code 🛎
+      - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup pnpm 🌟
+      - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
-      - name: Setup Node 📦
+      - name: Setup Node
         uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
 
-      - name: Install dependencies 📦
-        run: pnpm install
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
       - name: Lint JS
         run: pnpm dlx oxlint@latest --deny-warnings
+
+      - name: Build Frontend
+        run: pnpm build:frontend
