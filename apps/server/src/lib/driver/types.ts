@@ -62,7 +62,7 @@ export interface ImapServerSettings {
   username: string;
 }
 
-/** Connection settings for `providerId = 'imap'` (see mail0_connection_imap). */
+/** Connection settings for `providerId = 'imap'` (see mumail_connection_imap). */
 export interface ImapManagerSettings {
   connectionId: string;
   displayName?: string | null;

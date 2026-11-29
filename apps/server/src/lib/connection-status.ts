@@ -1,7 +1,7 @@
 import type { connection } from '../db/schema';
 
 /**
- * IMAP connections keep their real credentials encrypted in `mail0_connection_imap`. The
+ * IMAP connections keep their real credentials encrypted in `mumail_connection_imap`. The
  * connection row's token columns hold this marker instead (or the short-lived XOAUTH2 access
  * token), so the shared "null tokens = needs reauthorization" convention works for every
  * provider.

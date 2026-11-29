@@ -30,16 +30,16 @@ vi.mock('./thread-short-summary', () => ({
 const pg = new PGlite();
 beforeAll(async () => {
   state.db = drizzle(pg);
-  await pg.exec(`CREATE TABLE mail0_user (id text PRIMARY KEY, name text NOT NULL, custom_prompt text);
-    CREATE TABLE mail0_connection (id text PRIMARY KEY, user_id text REFERENCES mail0_user(id), name text, email text);`);
+  await pg.exec(`CREATE TABLE mumail_user (id text PRIMARY KEY, name text NOT NULL, custom_prompt text);
+    CREATE TABLE mumail_connection (id text PRIMARY KEY, user_id text REFERENCES mumail_user(id), name text, email text);`);
 });
 beforeEach(async () => {
   state.compose.mockReset().mockResolvedValue('Hi!');
   state.preferences = '';
   state.ownerLookup.mockClear();
-  await pg.exec(`TRUNCATE mail0_user CASCADE;
-    INSERT INTO mail0_user (id,name) VALUES ('alice', 'Alice Owner'), ('bob', 'Bob Owner');
-    INSERT INTO mail0_connection VALUES ('alice-personal', 'alice', 'Alice Personal', 'alice@zero.test'),
+  await pg.exec(`TRUNCATE mumail_user CASCADE;
+    INSERT INTO mumail_user (id,name) VALUES ('alice', 'Alice Owner'), ('bob', 'Bob Owner');
+    INSERT INTO mumail_connection VALUES ('alice-personal', 'alice', 'Alice Personal', 'alice@zero.test'),
       ('alice-work', 'alice', 'Alice Work', 'work@zero.test'), ('bob-mail', 'bob', 'Bob Mailbox', 'bob@zero.test');`);
 });
 afterAll(() => pg.close());
@@ -67,7 +67,7 @@ describe('email composition sender identity', () => {
   });
 
   it('falls back to the mailbox owner name when the mailbox name is blank', async () => {
-    await pg.exec(`UPDATE mail0_connection SET name = '  ' WHERE id = 'alice-personal';`);
+    await pg.exec(`UPDATE mumail_connection SET name = '  ' WHERE id = 'alice-personal';`);
     await compose('alice-personal');
     expect(state.compose).toHaveBeenCalledWith(
       expect.objectContaining({ username: 'Alice Owner' }),
@@ -75,8 +75,8 @@ describe('email composition sender identity', () => {
   });
 
   it('does not invent a name when neither mailbox nor owner has one', async () => {
-    await pg.exec(`UPDATE mail0_connection SET name = NULL WHERE id = 'alice-personal';
-      UPDATE mail0_user SET name = '' WHERE id = 'alice';`);
+    await pg.exec(`UPDATE mumail_connection SET name = NULL WHERE id = 'alice-personal';
+      UPDATE mumail_user SET name = '' WHERE id = 'alice';`);
     await compose('alice-personal');
     expect(state.compose).toHaveBeenCalledWith(expect.objectContaining({ username: '' }));
   });
@@ -105,7 +105,7 @@ describe('email composition sender identity', () => {
     );
   });
   it('uses the legacy owner preference only when settings have no writing preference', async () => {
-    await pg.exec(`UPDATE mail0_user SET custom_prompt = 'Keep emails short' WHERE id = 'alice';`);
+    await pg.exec(`UPDATE mumail_user SET custom_prompt = 'Keep emails short' WHERE id = 'alice';`);
     await compose('alice-work');
     expect(state.compose).toHaveBeenCalledWith(
       expect.objectContaining({ writingInstructions: 'Keep emails short' }),

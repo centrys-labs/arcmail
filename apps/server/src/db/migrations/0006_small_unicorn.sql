@@ -1,1 +1,1 @@
-ALTER TABLE "mail0_session" RENAME COLUMN "connectionId" TO "connection_id";
+ALTER TABLE "mumail_session" RENAME COLUMN "connectionId" TO "connection_id";

@@ -73,7 +73,7 @@ export const getActiveConnection = async () => {
   return activeConnection;
 };
 
-/** Builds the driver's IMAP settings from a `mail0_connection_imap` row. */
+/** Builds the driver's IMAP settings from a `mumail_connection_imap` row. */
 export const imapSettingsFromRow = (
   activeConnection: typeof connection.$inferSelect,
   row: typeof connectionImap.$inferSelect,

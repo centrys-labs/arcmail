@@ -4,8 +4,8 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.mail0_account": {
-      "name": "mail0_account",
+    "public.mumail_account": {
+      "name": "mumail_account",
       "schema": "",
       "columns": {
         "id": {
@@ -89,10 +89,10 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "mail0_account_user_id_mail0_user_id_fk": {
-          "name": "mail0_account_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_account",
-          "tableTo": "mail0_user",
+        "mumail_account_user_id_mumail_user_id_fk": {
+          "name": "mumail_account_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_account",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -105,8 +105,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_early_access": {
-      "name": "mail0_early_access",
+    "public.mumail_early_access": {
+      "name": "mumail_early_access",
       "schema": "",
       "columns": {
         "id": {
@@ -138,8 +138,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_early_access_email_unique": {
-          "name": "mail0_early_access_email_unique",
+        "mumail_early_access_email_unique": {
+          "name": "mumail_early_access_email_unique",
           "nullsNotDistinct": false,
           "columns": ["email"]
         }
@@ -148,8 +148,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_session": {
-      "name": "mail0_session",
+    "public.mumail_session": {
+      "name": "mumail_session",
       "schema": "",
       "columns": {
         "id": {
@@ -203,10 +203,10 @@
       },
       "indexes": {},
       "foreignKeys": {
-        "mail0_session_user_id_mail0_user_id_fk": {
-          "name": "mail0_session_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_session",
-          "tableTo": "mail0_user",
+        "mumail_session_user_id_mumail_user_id_fk": {
+          "name": "mumail_session_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_session",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "no action",
@@ -215,8 +215,8 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_session_token_unique": {
-          "name": "mail0_session_token_unique",
+        "mumail_session_token_unique": {
+          "name": "mumail_session_token_unique",
           "nullsNotDistinct": false,
           "columns": ["token"]
         }
@@ -225,8 +225,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_user": {
-      "name": "mail0_user",
+    "public.mumail_user": {
+      "name": "mumail_user",
       "schema": "",
       "columns": {
         "id": {
@@ -276,8 +276,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_user_email_unique": {
-          "name": "mail0_user_email_unique",
+        "mumail_user_email_unique": {
+          "name": "mumail_user_email_unique",
           "nullsNotDistinct": false,
           "columns": ["email"]
         }
@@ -286,8 +286,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_verification": {
-      "name": "mail0_verification",
+    "public.mumail_verification": {
+      "name": "mumail_verification",
       "schema": "",
       "columns": {
         "id": {

@@ -1,4 +1,4 @@
-CREATE TABLE "mail0_oauth_access_token" (
+CREATE TABLE "mumail_oauth_access_token" (
 	"id" text PRIMARY KEY NOT NULL,
 	"access_token" text,
 	"refresh_token" text,
@@ -9,11 +9,11 @@ CREATE TABLE "mail0_oauth_access_token" (
 	"scopes" text,
 	"created_at" timestamp,
 	"updated_at" timestamp,
-	CONSTRAINT "mail0_oauth_access_token_access_token_unique" UNIQUE("access_token"),
-	CONSTRAINT "mail0_oauth_access_token_refresh_token_unique" UNIQUE("refresh_token")
+	CONSTRAINT "mumail_oauth_access_token_access_token_unique" UNIQUE("access_token"),
+	CONSTRAINT "mumail_oauth_access_token_refresh_token_unique" UNIQUE("refresh_token")
 );
 --> statement-breakpoint
-CREATE TABLE "mail0_oauth_application" (
+CREATE TABLE "mumail_oauth_application" (
 	"id" text PRIMARY KEY NOT NULL,
 	"name" text,
 	"icon" text,
@@ -26,10 +26,10 @@ CREATE TABLE "mail0_oauth_application" (
 	"user_id" text,
 	"created_at" timestamp,
 	"updated_at" timestamp,
-	CONSTRAINT "mail0_oauth_application_client_id_unique" UNIQUE("client_id")
+	CONSTRAINT "mumail_oauth_application_client_id_unique" UNIQUE("client_id")
 );
 --> statement-breakpoint
-CREATE TABLE "mail0_oauth_consent" (
+CREATE TABLE "mumail_oauth_consent" (
 	"id" text PRIMARY KEY NOT NULL,
 	"client_id" text,
 	"user_id" text,

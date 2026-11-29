@@ -1,1 +1,1 @@
-ALTER TABLE "mail0_user" DROP CONSTRAINT "mail0_user_default_connection_id_mail0_connection_id_fk";
+ALTER TABLE "mumail_user" DROP CONSTRAINT "mumail_user_default_connection_id_mumail_connection_id_fk";

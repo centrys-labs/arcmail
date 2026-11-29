@@ -198,8 +198,8 @@ async function link(handle: string, userId: string) {
 }
 beforeAll(async () => {
   state.db = drizzle(pg);
-  await pg.exec(`CREATE TABLE mail0_user (id text PRIMARY KEY, default_connection_id text);
-    CREATE TABLE mail0_connection (id text PRIMARY KEY, user_id text REFERENCES mail0_user(id), email text, name text, picture text, access_token text, refresh_token text, scope text, provider_id text, expires_at timestamp, created_at timestamp, updated_at timestamp);`);
+  await pg.exec(`CREATE TABLE mumail_user (id text PRIMARY KEY, default_connection_id text);
+    CREATE TABLE mumail_connection (id text PRIMARY KEY, user_id text REFERENCES mumail_user(id), email text, name text, picture text, access_token text, refresh_token text, scope text, provider_id text, expires_at timestamp, created_at timestamp, updated_at timestamp);`);
   await pg.exec(
     await readFile(
       new URL('../db/migrations/0039_account_assistants.sql', import.meta.url).pathname,
@@ -250,10 +250,10 @@ beforeEach(async () => {
     source: 'known_mailbox_correspondents',
   });
   state.forwardRead.mockReset().mockRejectedValue(new Error('Source not found'));
-  await pg.exec(`TRUNCATE mail0_user CASCADE;
-    INSERT INTO mail0_user VALUES ('alice','alice-mail'),('bob','bob-mail');
-    INSERT INTO mail0_connection (id,user_id,email) VALUES ('alice-mail','alice','alice@zero.test'),('bob-mail','bob','bob@zero.test');
-    INSERT INTO mail0_assistant_conversation (id,user_id) VALUES ('alice-chat','alice'),('bob-chat','bob');`);
+  await pg.exec(`TRUNCATE mumail_user CASCADE;
+    INSERT INTO mumail_user VALUES ('alice','alice-mail'),('bob','bob-mail');
+    INSERT INTO mumail_connection (id,user_id,email) VALUES ('alice-mail','alice','alice@zero.test'),('bob-mail','bob','bob@zero.test');
+    INSERT INTO mumail_assistant_conversation (id,user_id) VALUES ('alice-chat','alice'),('bob-chat','bob');`);
 });
 
 describe('owner-approved saved drafts', () => {
@@ -569,7 +569,7 @@ describe('owner-approved saved drafts', () => {
     const second = (await (await request('create_draft', content, 'expired')).json()) as {
       id: string;
     };
-    await pg.query('UPDATE mail0_assistant_action SET expires_at = $1 WHERE id = $2', [
+    await pg.query('UPDATE mumail_assistant_action SET expires_at = $1 WHERE id = $2', [
       new Date(0),
       second.id,
     ]);
@@ -784,7 +784,7 @@ describe('reply recipients and real forwards', () => {
 
   it('allows another owned sender mailbox, but never another account’s credentials', async () => {
     await pg.exec(
-      `INSERT INTO mail0_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
+      `INSERT INTO mumail_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
     );
     state.threadRead.mockResolvedValue({ messages: [message()] });
     const response = await request(
@@ -820,7 +820,7 @@ describe('reply recipients and real forwards', () => {
 
   it('rechecks source ownership even when a different owned mailbox would save the draft', async () => {
     await pg.exec(
-      `INSERT INTO mail0_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
+      `INSERT INTO mumail_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
     );
     state.threadRead.mockResolvedValue({ messages: [message()] });
     const { id } = (await (
@@ -829,14 +829,14 @@ describe('reply recipients and real forwards', () => {
         reply({ overrides: { senderConnectionId: 'alice-work' } }),
       )
     ).json()) as { id: string };
-    await pg.exec(`UPDATE mail0_connection SET user_id='bob' WHERE id='alice-mail';`);
+    await pg.exec(`UPDATE mumail_connection SET user_id='bob' WHERE id='alice-mail';`);
     expect((await api(`/actions/${id}`, 'alice', { approve: true })).status).toBe(400);
     expect(state.draftSave).not.toHaveBeenCalled();
   });
 
   it('does not fabricate cross-mailbox Outlook threading', async () => {
     await pg.exec(
-      `INSERT INTO mail0_connection (id,user_id,email,provider_id) VALUES ('alice-outlook','alice','outlook@zero.test','microsoft');`,
+      `INSERT INTO mumail_connection (id,user_id,email,provider_id) VALUES ('alice-outlook','alice','outlook@zero.test','microsoft');`,
     );
     const response = await request(
       'create_reply_draft',
@@ -900,7 +900,7 @@ describe('reply recipients and real forwards', () => {
     });
     expect((await request('search_contacts', { query: 'Sarah' }, 'bob-mail')).status).toBe(400);
     expect(state.contacts).toHaveBeenCalledOnce();
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(0);
   });
 
   it('creates a forward from stored HTML and attachments only after owner approval', async () => {
@@ -965,7 +965,7 @@ describe('reply recipients and real forwards', () => {
 
   it('forwards through a different owned sender while fetching the source only from its own mailbox', async () => {
     await pg.exec(
-      `INSERT INTO mail0_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
+      `INSERT INTO mumail_connection (id,user_id,email) VALUES ('alice-work','alice','work@zero.test');`,
     );
     state.forwardRead.mockResolvedValue(forward());
     const response = await request(
@@ -1138,7 +1138,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     ).json()) as { userId: unknown; reply: string };
     expect(result.userId).toBeNull();
     expect(result.reply).toBeTruthy();
-    expect((await pg.query('SELECT * FROM mail0_assistant_link')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_link')).rows).toHaveLength(0);
   });
   it('requires OAuth plus proof from the originating iMessage identity', async () => {
     const handle = '+15551111111';
@@ -1148,7 +1148,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       command: string;
     };
     await hook('/identity', photon('+15552222222', command));
-    expect((await pg.query('SELECT * FROM mail0_assistant_identity')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_identity')).rows).toHaveLength(0);
     await hook('/identity', photon(handle, command));
     const result = await (await hook('/identity', photon(handle))).json();
     expect(result).toMatchObject({ userId: 'alice', scopes, ttlSeconds: 0 });
@@ -1170,7 +1170,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     const event = photon('+15553333333');
     const first = await (await hook('/identity', event)).json();
     for (let i = 0; i < 5; i++) await hook('/identity', photon('+15553333333'));
-    expect((await pg.query('SELECT * FROM mail0_assistant_link')).rows).toHaveLength(5);
+    expect((await pg.query('SELECT * FROM mumail_assistant_link')).rows).toHaveLength(5);
     expect(await (await hook('/identity', event)).json()).toEqual(first);
   });
   it('rejects expired codes and never reassigns an existing messaging identity to a different account', async () => {
@@ -1179,25 +1179,25 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     const { command } = (await (await api(`/links/${token}`, 'alice', {})).json()) as {
       command: string;
     };
-    await pg.query('UPDATE mail0_assistant_link SET expires_at = $1 WHERE token_hash = $2', [
+    await pg.query('UPDATE mumail_assistant_link SET expires_at = $1 WHERE token_hash = $2', [
       new Date(0),
       await digest(token),
     ]);
     await hook('/identity', photon(handle, command));
-    expect((await pg.query('SELECT * FROM mail0_assistant_identity')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_identity')).rows).toHaveLength(0);
     await link(handle, 'alice');
-    const { id } = (await pg.query<{ id: string }>('SELECT id FROM mail0_assistant_identity'))
+    const { id } = (await pg.query<{ id: string }>('SELECT id FROM mumail_assistant_identity'))
       .rows[0]!;
     await api(`/identities/${id}`, 'alice', undefined, 'DELETE');
     await link(handle, 'bob');
-    expect((await pg.query('SELECT user_id,active FROM mail0_assistant_identity')).rows).toEqual([
+    expect((await pg.query('SELECT user_id,active FROM mumail_assistant_identity')).rows).toEqual([
       { user_id: 'alice', active: false },
     ]);
   });
   it('revokes queued tool access and pending connection codes immediately on disconnect', async () => {
     const handle = '+15551111111';
     await link(handle, 'alice');
-    const { id } = (await pg.query<{ id: string }>('SELECT id FROM mail0_assistant_identity'))
+    const { id } = (await pg.query<{ id: string }>('SELECT id FROM mumail_assistant_identity'))
       .rows[0]!;
     await api(`/identities/${id}`, 'alice', undefined, 'DELETE');
     expect(await authorizedAssistantContext(photonContext(handle))).toBeUndefined();
@@ -1270,17 +1270,17 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
   });
   it('uses only an owned default and asks for selection when no mailbox is unambiguous', async () => {
     await pg.exec(
-      `INSERT INTO mail0_connection (id,user_id,email) VALUES ('alice-other','alice','other@zero.test');`,
+      `INSERT INTO mumail_connection (id,user_id,email) VALUES ('alice-other','alice','other@zero.test');`,
     );
     expect((await ownedMailbox('alice')).id).toBe('alice-mail');
-    await pg.exec(`UPDATE mail0_user SET default_connection_id = NULL WHERE id = 'alice';`);
+    await pg.exec(`UPDATE mumail_user SET default_connection_id = NULL WHERE id = 'alice';`);
     await expect(ownedMailbox('alice')).rejects.toThrow('list_mailboxes');
-    await pg.exec(`UPDATE mail0_user SET default_connection_id = 'bob-mail' WHERE id = 'alice';`);
+    await pg.exec(`UPDATE mumail_user SET default_connection_id = 'bob-mail' WHERE id = 'alice';`);
     await expect(ownedMailbox('alice')).rejects.toThrow('list_mailboxes');
-    await pg.exec(`UPDATE mail0_user SET default_connection_id = NULL WHERE id = 'alice';
-      DELETE FROM mail0_connection WHERE id = 'alice-other';`);
+    await pg.exec(`UPDATE mumail_user SET default_connection_id = NULL WHERE id = 'alice';
+      DELETE FROM mumail_connection WHERE id = 'alice-other';`);
     expect((await ownedMailbox('alice')).id).toBe('alice-mail');
-    await pg.exec(`DELETE FROM mail0_connection WHERE user_id = 'alice';`);
+    await pg.exec(`DELETE FROM mumail_connection WHERE user_id = 'alice';`);
     await expect(ownedMailbox('alice')).rejects.toThrow('list_mailboxes');
   });
   it('returns field-level 400 errors for malformed inputs and 404 for unknown tools', async () => {
@@ -1301,7 +1301,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     expect(unknown.status).toBe(404);
     expect(await unknown.json()).toMatchObject({ code: 'unknown_tool' });
     expect(state.execute).not.toHaveBeenCalled();
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(0);
   });
   it('labels composition as unsaved text and never implicitly persists or requests a send', async () => {
     const definitions = await assistantTools();
@@ -1326,7 +1326,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     expect(state.execute).toHaveBeenCalledExactlyOnceWith('alice-mail', {
       prompt: 'Write a greeting',
     });
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(0);
   });
   it('answers a Keiki preflight without recording or running the action, and rejects a bad mailbox first', async () => {
     const handle = '+15551111111';
@@ -1346,7 +1346,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
     expect(bad.status).toBe(400);
     expect(await bad.json()).toMatchObject({ code: 'mailbox_selection_required' });
     expect(state.execute).not.toHaveBeenCalled();
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(0);
   });
   it('requests Keiki presentation without credentials, delivery claims or bypassing owner approval', async () => {
     const handle = '+15551111111';
@@ -1424,7 +1424,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       });
       expect(state.execute).not.toHaveBeenCalled();
       expect(fetchMock).not.toHaveBeenCalled();
-      await pg.query('UPDATE mail0_assistant_action SET expires_at = $1 WHERE id = $2', [
+      await pg.query('UPDATE mumail_assistant_action SET expires_at = $1 WHERE id = $2', [
         new Date(0),
         result.id,
       ]);
@@ -1434,7 +1434,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       });
       expect(expired).not.toHaveProperty('presentation');
       expect(fetchMock).not.toHaveBeenCalled();
-      await pg.exec('UPDATE mail0_assistant_identity SET active = false');
+      await pg.exec('UPDATE mumail_assistant_identity SET active = false');
       expect((await hook('/tools/send_email', request)).status).toBe(403);
       expect(fetchMock).not.toHaveBeenCalled();
       expect(state.execute).not.toHaveBeenCalled();
@@ -1478,7 +1478,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       instructions: expect.stringContaining('has NOT executed'),
     });
     expect(await (await hook('/tools/send_email', request)).json()).toEqual(result);
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(1);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(1);
     expect(state.execute).not.toHaveBeenCalled();
     expect((await api(`/actions/${result.id}`, 'bob', { approve: true })).status).toBe(409);
     expect((await api(`/actions/${result.id}`, undefined, { approve: true })).status).toBe(401);
@@ -1490,7 +1490,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       status: 'completed',
     });
     expect(state.execute).toHaveBeenCalledExactlyOnceWith('alice-mail', payload);
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(1);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(1);
   });
   it('never queues sends without the request-action scope or for another owner mailbox', async () => {
     const input = {
@@ -1514,7 +1514,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       ).status,
     ).toBe(400);
     expect(state.execute).not.toHaveBeenCalled();
-    expect((await pg.query('SELECT * FROM mail0_assistant_action')).rows).toHaveLength(0);
+    expect((await pg.query('SELECT * FROM mumail_assistant_action')).rows).toHaveLength(0);
   });
   it('does not renew expired sends or execute after mailbox ownership changes', async () => {
     const request = {
@@ -1524,7 +1524,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       context: { ...webContext(), traceId: 'stale-send' },
     };
     const { id } = (await (await hook('/tools/send_email', request)).json()) as { id: string };
-    await pg.query('UPDATE mail0_assistant_action SET expires_at = $1 WHERE id = $2', [
+    await pg.query('UPDATE mumail_assistant_action SET expires_at = $1 WHERE id = $2', [
       new Date(0),
       id,
     ]);
@@ -1533,11 +1533,11 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
       expired: true,
     });
     expect((await api(`/actions/${id}`, 'alice', { approve: true })).status).toBe(409);
-    await pg.query('UPDATE mail0_assistant_action SET expires_at = $1 WHERE id = $2', [
+    await pg.query('UPDATE mumail_assistant_action SET expires_at = $1 WHERE id = $2', [
       new Date(Date.now() + 60_000),
       id,
     ]);
-    await pg.exec(`UPDATE mail0_connection SET user_id = 'bob' WHERE id = 'alice-mail';`);
+    await pg.exec(`UPDATE mumail_connection SET user_id = 'bob' WHERE id = 'alice-mail';`);
     const log = vi.spyOn(console, 'error').mockImplementation(() => {});
     try {
       expect((await api(`/actions/${id}`, 'alice', { approve: true })).status).toBe(400);
@@ -1552,7 +1552,7 @@ describe('one Keiki agent with account-scoped conversation principals', () => {
   });
   it('deleting one account revokes only its bindings, not the shared agent or another account', async () => {
     await pg.exec(
-      "DELETE FROM mail0_connection WHERE user_id='alice'; DELETE FROM mail0_user WHERE id='alice';",
+      "DELETE FROM mumail_connection WHERE user_id='alice'; DELETE FROM mumail_user WHERE id='alice';",
     );
     expect(await authorizedAssistantContext(webContext())).toBeUndefined();
     expect(await authorizedAssistantContext(webContext('bob'))).toBe('bob');
