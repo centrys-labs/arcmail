@@ -1,1 +1,1 @@
-ALTER TABLE "mail0_session" DROP COLUMN "connection_id";
+ALTER TABLE "mumail_session" DROP COLUMN "connection_id";

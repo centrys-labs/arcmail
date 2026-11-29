@@ -11,7 +11,7 @@ import {
 } from 'drizzle-orm/pg-core';
 import { defaultUserSettings } from '../lib/schemas';
 
-export const createTable = pgTableCreator((name) => `mail0_${name}`);
+export const createTable = pgTableCreator((name) => `mumail_${name}`);
 
 export const user = createTable('user', {
   id: text('id').primaryKey(),
@@ -416,7 +416,7 @@ export const emailTemplate = createTable(
     updatedAt: timestamp('updated_at').notNull().defaultNow(),
   },
   (t) => [
-    index('idx_mail0_email_template_user_id').on(t.userId),
-    unique('mail0_email_template_user_id_name_unique').on(t.userId, t.name),
+    index('idx_mumail_email_template_user_id').on(t.userId),
+    unique('mumail_email_template_user_id_name_unique').on(t.userId, t.name),
   ],
 );

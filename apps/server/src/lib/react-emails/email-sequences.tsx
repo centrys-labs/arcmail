@@ -73,19 +73,19 @@ export const WelcomeEmail = ({ name }: EmailProps) => {
   return (
     <Html>
       <Head />
-      <Preview>Welcome to Mail0 👋 Your inbox just leveled up</Preview>
+      <Preview>Welcome to mumail 👋 Your inbox just leveled up</Preview>
       <Body style={main}>
         <Container style={container}>
           <Section style={section}>
-            <Heading style={h1}>Welcome to Mail0 👋</Heading>
+            <Heading style={h1}>Welcome to mumail 👋</Heading>
             <Text style={text}>Hey {name ? name : 'there'},</Text>
-            <Text style={text}>I&apos;m Nizzy, founder of Mail0 (aka Zero)</Text>
+            <Text style={text}>Welcome to mumail!</Text>
             <Text style={text}>
               If you&apos;ve ever screamed into the void trying to find that one email thread from 6
               months ago, or spent 10 minutes writing &quot;sounds good,&quot; you&apos;re in the
               right place 😅
             </Text>
-            <Text style={text}>Mail0 is built different:</Text>
+            <Text style={text}>mumail is built different:</Text>
             <Text style={listItem}>• AI-native from day one</Text>
             <Text style={listItem}>• Open-source and self-hostable</Text>
             <Text style={listItem}>

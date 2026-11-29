@@ -40,7 +40,7 @@ binding. It may differ from a remote `DATABASE_URL` in `.env`. With the default
 Docker configuration, the explicit local migration command is:
 
 ```sh
-DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/zerodotemail pnpm --filter @zero/server exec drizzle-kit migrate
+DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/mumail pnpm --filter @zero/server exec drizzle-kit migrate
 ```
 
 Do not reset an existing database or replay historical migrations against tables

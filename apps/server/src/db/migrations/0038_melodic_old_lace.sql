@@ -1,4 +1,4 @@
-CREATE TABLE "mail0_connection_imap" (
+CREATE TABLE "mumail_connection_imap" (
 	"connection_id" text PRIMARY KEY NOT NULL,
 	"imap_host" text NOT NULL,
 	"imap_port" integer NOT NULL,
@@ -22,8 +22,8 @@ CREATE TABLE "mail0_connection_imap" (
 	"updated_at" timestamp NOT NULL
 );
 --> statement-breakpoint
-ALTER TABLE "mail0_connection" ALTER COLUMN "scope" SET DEFAULT '';
+ALTER TABLE "mumail_connection" ALTER COLUMN "scope" SET DEFAULT '';
 --> statement-breakpoint
-ALTER TABLE "mail0_connection" ALTER COLUMN "expires_at" SET DEFAULT now();
+ALTER TABLE "mumail_connection" ALTER COLUMN "expires_at" SET DEFAULT now();
 --> statement-breakpoint
-ALTER TABLE "mail0_connection_imap" ADD CONSTRAINT "mail0_connection_imap_connection_id_mail0_connection_id_fk" FOREIGN KEY ("connection_id") REFERENCES "public"."mail0_connection"("id") ON DELETE cascade ON UPDATE no action;
+ALTER TABLE "mumail_connection_imap" ADD CONSTRAINT "mumail_connection_imap_connection_id_mumail_connection_id_fk" FOREIGN KEY ("connection_id") REFERENCES "public"."mumail_connection"("id") ON DELETE cascade ON UPDATE no action;

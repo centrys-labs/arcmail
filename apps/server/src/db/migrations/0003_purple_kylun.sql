@@ -1,4 +1,4 @@
-CREATE TABLE "mail0_account" (
+CREATE TABLE "mumail_account" (
 	"id" text PRIMARY KEY NOT NULL,
 	"account_id" text NOT NULL,
 	"provider_id" text NOT NULL,
@@ -14,7 +14,7 @@ CREATE TABLE "mail0_account" (
 	"updated_at" timestamp NOT NULL
 );
 --> statement-breakpoint
-CREATE TABLE "mail0_google_connection" (
+CREATE TABLE "mumail_google_connection" (
 	"id" text PRIMARY KEY NOT NULL,
 	"user_id" text NOT NULL,
 	"email" text NOT NULL,
@@ -26,7 +26,7 @@ CREATE TABLE "mail0_google_connection" (
 	"updated_at" timestamp NOT NULL
 );
 --> statement-breakpoint
-DROP TABLE "mail0_google_account" CASCADE;--> statement-breakpoint
-DROP TABLE "mail0_user_password" CASCADE;--> statement-breakpoint
-ALTER TABLE "mail0_account" ADD CONSTRAINT "mail0_account_user_id_mail0_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."mail0_user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
-ALTER TABLE "mail0_google_connection" ADD CONSTRAINT "mail0_google_connection_user_id_mail0_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."mail0_user"("id") ON DELETE no action ON UPDATE no action;
+DROP TABLE "mumail_google_account" CASCADE;--> statement-breakpoint
+DROP TABLE "mumail_user_password" CASCADE;--> statement-breakpoint
+ALTER TABLE "mumail_account" ADD CONSTRAINT "mumail_account_user_id_mumail_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."mumail_user"("id") ON DELETE no action ON UPDATE no action;--> statement-breakpoint
+ALTER TABLE "mumail_google_connection" ADD CONSTRAINT "mumail_google_connection_user_id_mumail_user_id_fk" FOREIGN KEY ("user_id") REFERENCES "public"."mumail_user"("id") ON DELETE no action ON UPDATE no action;

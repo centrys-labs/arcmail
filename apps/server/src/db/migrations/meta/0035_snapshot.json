@@ -4,8 +4,8 @@
   "version": "7",
   "dialect": "postgresql",
   "tables": {
-    "public.mail0_account": {
-      "name": "mail0_account",
+    "public.mumail_account": {
+      "name": "mumail_account",
       "schema": "",
       "columns": {
         "id": {
@@ -141,10 +141,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_account_user_id_mail0_user_id_fk": {
-          "name": "mail0_account_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_account",
-          "tableTo": "mail0_user",
+        "mumail_account_user_id_mumail_user_id_fk": {
+          "name": "mumail_account_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_account",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -157,8 +157,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_connection": {
-      "name": "mail0_connection",
+    "public.mumail_connection": {
+      "name": "mumail_connection",
       "schema": "",
       "columns": {
         "id": {
@@ -282,10 +282,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_connection_user_id_mail0_user_id_fk": {
-          "name": "mail0_connection_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_connection",
-          "tableTo": "mail0_user",
+        "mumail_connection_user_id_mumail_user_id_fk": {
+          "name": "mumail_connection_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_connection",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -294,8 +294,8 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_connection_user_id_email_unique": {
-          "name": "mail0_connection_user_id_email_unique",
+        "mumail_connection_user_id_email_unique": {
+          "name": "mumail_connection_user_id_email_unique",
           "nullsNotDistinct": false,
           "columns": ["user_id", "email"]
         }
@@ -304,8 +304,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_early_access": {
-      "name": "mail0_early_access",
+    "public.mumail_early_access": {
+      "name": "mumail_early_access",
       "schema": "",
       "columns": {
         "id": {
@@ -367,8 +367,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_early_access_email_unique": {
-          "name": "mail0_early_access_email_unique",
+        "mumail_early_access_email_unique": {
+          "name": "mumail_early_access_email_unique",
           "nullsNotDistinct": false,
           "columns": ["email"]
         }
@@ -377,8 +377,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_jwks": {
-      "name": "mail0_jwks",
+    "public.mumail_jwks": {
+      "name": "mumail_jwks",
       "schema": "",
       "columns": {
         "id": {
@@ -430,8 +430,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_note": {
-      "name": "mail0_note",
+    "public.mumail_note": {
+      "name": "mumail_note",
       "schema": "",
       "columns": {
         "id": {
@@ -563,10 +563,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_note_user_id_mail0_user_id_fk": {
-          "name": "mail0_note_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_note",
-          "tableTo": "mail0_user",
+        "mumail_note_user_id_mumail_user_id_fk": {
+          "name": "mumail_note_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_note",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -579,8 +579,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_oauth_access_token": {
-      "name": "mail0_oauth_access_token",
+    "public.mumail_oauth_access_token": {
+      "name": "mumail_oauth_access_token",
       "schema": "",
       "columns": {
         "id": {
@@ -694,13 +694,13 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_oauth_access_token_access_token_unique": {
-          "name": "mail0_oauth_access_token_access_token_unique",
+        "mumail_oauth_access_token_access_token_unique": {
+          "name": "mumail_oauth_access_token_access_token_unique",
           "nullsNotDistinct": false,
           "columns": ["access_token"]
         },
-        "mail0_oauth_access_token_refresh_token_unique": {
-          "name": "mail0_oauth_access_token_refresh_token_unique",
+        "mumail_oauth_access_token_refresh_token_unique": {
+          "name": "mumail_oauth_access_token_refresh_token_unique",
           "nullsNotDistinct": false,
           "columns": ["refresh_token"]
         }
@@ -709,8 +709,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_oauth_application": {
-      "name": "mail0_oauth_application",
+    "public.mumail_oauth_application": {
+      "name": "mumail_oauth_application",
       "schema": "",
       "columns": {
         "id": {
@@ -821,8 +821,8 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_oauth_application_client_id_unique": {
-          "name": "mail0_oauth_application_client_id_unique",
+        "mumail_oauth_application_client_id_unique": {
+          "name": "mumail_oauth_application_client_id_unique",
           "nullsNotDistinct": false,
           "columns": ["client_id"]
         }
@@ -831,8 +831,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_oauth_consent": {
-      "name": "mail0_oauth_consent",
+    "public.mumail_oauth_consent": {
+      "name": "mumail_oauth_consent",
       "schema": "",
       "columns": {
         "id": {
@@ -932,8 +932,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_session": {
-      "name": "mail0_session",
+    "public.mumail_session": {
+      "name": "mumail_session",
       "schema": "",
       "columns": {
         "id": {
@@ -1018,10 +1018,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_session_user_id_mail0_user_id_fk": {
-          "name": "mail0_session_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_session",
-          "tableTo": "mail0_user",
+        "mumail_session_user_id_mumail_user_id_fk": {
+          "name": "mumail_session_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_session",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1030,8 +1030,8 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_session_token_unique": {
-          "name": "mail0_session_token_unique",
+        "mumail_session_token_unique": {
+          "name": "mumail_session_token_unique",
           "nullsNotDistinct": false,
           "columns": ["token"]
         }
@@ -1040,8 +1040,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_summary": {
-      "name": "mail0_summary",
+    "public.mumail_summary": {
+      "name": "mumail_summary",
       "schema": "",
       "columns": {
         "message_id": {
@@ -1148,10 +1148,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_summary_connection_id_mail0_connection_id_fk": {
-          "name": "mail0_summary_connection_id_mail0_connection_id_fk",
-          "tableFrom": "mail0_summary",
-          "tableTo": "mail0_connection",
+        "mumail_summary_connection_id_mumail_connection_id_fk": {
+          "name": "mumail_summary_connection_id_mumail_connection_id_fk",
+          "tableFrom": "mumail_summary",
+          "tableTo": "mumail_connection",
           "columnsFrom": ["connection_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1164,8 +1164,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_user": {
-      "name": "mail0_user",
+    "public.mumail_user": {
+      "name": "mumail_user",
       "schema": "",
       "columns": {
         "id": {
@@ -1239,13 +1239,13 @@
       "foreignKeys": {},
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_user_email_unique": {
-          "name": "mail0_user_email_unique",
+        "mumail_user_email_unique": {
+          "name": "mumail_user_email_unique",
           "nullsNotDistinct": false,
           "columns": ["email"]
         },
-        "mail0_user_phone_number_unique": {
-          "name": "mail0_user_phone_number_unique",
+        "mumail_user_phone_number_unique": {
+          "name": "mumail_user_phone_number_unique",
           "nullsNotDistinct": false,
           "columns": ["phone_number"]
         }
@@ -1254,8 +1254,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_user_hotkeys": {
-      "name": "mail0_user_hotkeys",
+    "public.mumail_user_hotkeys": {
+      "name": "mumail_user_hotkeys",
       "schema": "",
       "columns": {
         "user_id": {
@@ -1301,10 +1301,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_user_hotkeys_user_id_mail0_user_id_fk": {
-          "name": "mail0_user_hotkeys_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_user_hotkeys",
-          "tableTo": "mail0_user",
+        "mumail_user_hotkeys_user_id_mumail_user_id_fk": {
+          "name": "mumail_user_hotkeys_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_user_hotkeys",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1317,8 +1317,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_user_settings": {
-      "name": "mail0_user_settings",
+    "public.mumail_user_settings": {
+      "name": "mumail_user_settings",
       "schema": "",
       "columns": {
         "id": {
@@ -1371,10 +1371,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_user_settings_user_id_mail0_user_id_fk": {
-          "name": "mail0_user_settings_user_id_mail0_user_id_fk",
-          "tableFrom": "mail0_user_settings",
-          "tableTo": "mail0_user",
+        "mumail_user_settings_user_id_mumail_user_id_fk": {
+          "name": "mumail_user_settings_user_id_mumail_user_id_fk",
+          "tableFrom": "mumail_user_settings",
+          "tableTo": "mumail_user",
           "columnsFrom": ["user_id"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1383,8 +1383,8 @@
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
-        "mail0_user_settings_user_id_unique": {
-          "name": "mail0_user_settings_user_id_unique",
+        "mumail_user_settings_user_id_unique": {
+          "name": "mumail_user_settings_user_id_unique",
           "nullsNotDistinct": false,
           "columns": ["user_id"]
         }
@@ -1393,8 +1393,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_verification": {
-      "name": "mail0_verification",
+    "public.mumail_verification": {
+      "name": "mumail_verification",
       "schema": "",
       "columns": {
         "id": {
@@ -1473,8 +1473,8 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
-    "public.mail0_writing_style_matrix": {
-      "name": "mail0_writing_style_matrix",
+    "public.mumail_writing_style_matrix": {
+      "name": "mumail_writing_style_matrix",
       "schema": "",
       "columns": {
         "connectionId": {
@@ -1521,10 +1521,10 @@
         }
       },
       "foreignKeys": {
-        "mail0_writing_style_matrix_connectionId_mail0_connection_id_fk": {
-          "name": "mail0_writing_style_matrix_connectionId_mail0_connection_id_fk",
-          "tableFrom": "mail0_writing_style_matrix",
-          "tableTo": "mail0_connection",
+        "mumail_writing_style_matrix_connectionId_mumail_connection_id_fk": {
+          "name": "mumail_writing_style_matrix_connectionId_mumail_connection_id_fk",
+          "tableFrom": "mumail_writing_style_matrix",
+          "tableTo": "mumail_connection",
           "columnsFrom": ["connectionId"],
           "columnsTo": ["id"],
           "onDelete": "cascade",
@@ -1532,8 +1532,8 @@
         }
       },
       "compositePrimaryKeys": {
-        "mail0_writing_style_matrix_connectionId_pk": {
-          "name": "mail0_writing_style_matrix_connectionId_pk",
+        "mumail_writing_style_matrix_connectionId_pk": {
+          "name": "mumail_writing_style_matrix_connectionId_pk",
           "columns": ["connectionId"]
         }
       },

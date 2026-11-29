@@ -1,1 +1,1 @@
-ALTER TABLE "mail0_user" ADD COLUMN "default_connection_id" text;
+ALTER TABLE "mumail_user" ADD COLUMN "default_connection_id" text;

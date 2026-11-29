@@ -1,4 +1,4 @@
-CREATE TABLE "mail0_summary" (
+CREATE TABLE "mumail_summary" (
 	"message_id" text PRIMARY KEY NOT NULL,
 	"content" text NOT NULL,
 	"created_at" timestamp NOT NULL,

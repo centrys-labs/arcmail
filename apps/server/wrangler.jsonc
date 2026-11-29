@@ -118,7 +118,7 @@
         {
           "binding": "HYPERDRIVE",
           "id": "57834ddb6716440496c8836f6d99bc9a",
-          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/zerodotemail",
+          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/mumail",
         },
       ],
       "vars": {
@@ -272,7 +272,7 @@
         {
           "binding": "HYPERDRIVE",
           "id": "57834ddb6716440496c8836f6d99bc9a",
-          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/zerodotemail",
+          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/mumail",
         },
       ],
       "vars": {
@@ -332,7 +332,7 @@
         {
           "binding": "HYPERDRIVE",
           "id": "243d8c0576a3483eb9b66549210ddd6c",
-          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/zerodotemail",
+          "localConnectionString": "postgresql://postgres:postgres@localhost:5432/mumail",
         },
       ],
       "durable_objects": {
